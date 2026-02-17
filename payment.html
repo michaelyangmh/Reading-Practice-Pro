@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment - ReadingMaster</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="payment-page">
+    <div class="payment-container">
+        <div class="payment-header">
+            <a href="index.html" class="back-link"><i class="fas fa-arrow-left"></i> Back</a>
+            <div class="logo">
+                <i class="fas fa-book-reader"></i> ReadingMaster
+            </div>
+        </div>
+
+        <div class="payment-content">
+            <div class="payment-summary">
+                <h2>Order Summary</h2>
+                <div class="plan-details" id="planDetails">
+                    <div class="plan-name">Gold Plan</div>
+                    <div class="plan-price">$4.99/month</div>
+                </div>
+                <ul class="plan-features">
+                    <li><i class="fas fa-check"></i> Unlimited articles per day</li>
+                    <li><i class="fas fa-check"></i> 5 mock tests access</li>
+                    <li><i class="fas fa-times"></i> AI explanations (locked)</li>
+                    <li><i class="fas fa-check"></i> Advanced progress tracking</li>
+                </ul>
+            </div>
+
+            <div class="payment-form-container">
+                <h2>Payment Details</h2>
+                <p class="payment-info">Enter your payment information securely</p>
+                
+                <form id="paymentForm" class="payment-form">
+                    <div class="form-group">
+                        <label>Card Number</label>
+                        <div class="input-group">
+                            <i class="fas fa-credit-card"></i>
+                            <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Expiry Date</label>
+                            <div class="input-group">
+                                <i class="fas fa-calendar"></i>
+                                <input type="text" id="expiryDate" placeholder="MM/YY" maxlength="5" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Security Code (CVV)</label>
+                            <div class="input-group">
+                                <i class="fas fa-lock"></i>
+                                <input type="text" id="cvv" placeholder="123" maxlength="4" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Cardholder Name</label>
+                        <div class="input-group">
+                            <i class="fas fa-user"></i>
+                            <input type="text" id="cardName" placeholder="John Doe" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Email for Receipt</label>
+                        <div class="input-group">
+                            <i class="fas fa-envelope"></i>
+                            <input type="email" id="receiptEmail" placeholder="your@email.com" required>
+                        </div>
+                    </div>
+
+                    <div class="payment-methods">
+                        <p>Accepted Methods:</p>
+                        <div class="method-icons">
+                            <i class="fab fa-cc-visa"></i>
+                            <i class="fab fa-cc-mastercard"></i>
+                            <i class="fab fa-cc-amex"></i>
+                            <i class="fab fa-cc-paypal"></i>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-payment">
+                        <i class="fas fa-lock"></i> Pay Now
+                    </button>
+
+                    <p class="secure-notice">
+                        <i class="fas fa-shield-alt"></i> Your payment is secure and encrypted
+                    </p>
+                </form>
+
+                <!-- Creator Code Section -->
+                <div class="creator-code-section">
+                    <h3>Creator Access</h3>
+                    <p>Have a special code?</p>
+                    <div class="code-input-group">
+                        <input type="text" id="creatorCode" placeholder="Enter creator code">
+                        <button class="btn-code" onclick="applyCreatorCode()">Apply</button>
+                    </div>
+                    <p class="code-message" id="codeMessage"></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="payment-footer">
+            <p>By completing this purchase, you agree to our Terms of Service and Privacy Policy.</p>
+            <p class="refund-policy">30-day money-back guarantee</p>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal" id="successModal">
+        <div class="modal-content success-modal">
+            <div class="success-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h2>Payment Successful!</h2>
+            <p>Welcome to <span id="upgradedPlan">Gold</span> membership!</p>
+            <div class="success-features">
+                <ul id="upgradedFeatures">
+                    <!-- Features will be added here -->
+                </ul>
+            </div>
+            <a href="dashboard.html" class="btn-primary">Go to Dashboard</a>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

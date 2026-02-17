@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - ReadingMaster</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar logged-in">
+        <div class="logo">
+            <i class="fas fa-book-reader"></i> ReadingMaster
+        </div>
+        <div class="nav-links">
+            <a href="dashboard.html" class="active">Dashboard</a>
+            <a href="articles.html">Articles</a>
+            <a href="tests.html">Mock Tests</a>
+            <div class="user-menu">
+                <button class="user-btn">
+                    <i class="fas fa-user-circle"></i> <span id="userName">User</span>
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="dropdown-menu">
+                    <a href="#" onclick="viewProfile()"><i class="fas fa-user"></i> Profile</a>
+                    <a href="#" onclick="viewSettings()"><i class="fas fa-cog"></i> Settings</a>
+                    <a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="user-info">
+                <div class="avatar">
+                    <i class="fas fa-user-circle"></i>
+                </div>
+                <h3 id="displayUserName">User</h3>
+                <span class="badge" id="membershipBadge">Regular</span>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="dashboard.html" class="active"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="articles.html"><i class="fas fa-book"></i> Articles</a></li>
+                <li><a href="tests.html"><i class="fas fa-clipboard-list"></i> Mock Tests</a></li>
+                <li><a href="#" onclick="viewProgress()"><i class="fas fa-chart-bar"></i> Progress</a></li>
+                <li><a href="#" onclick="viewGoals()"><i class="fas fa-bullseye"></i> Goals</a></li>
+                <li><a href="#" onclick="viewSettings()"><i class="fas fa-cog"></i> Settings</a></li>
+            </ul>
+            <div class="upgrade-banner" id="upgradeBanner">
+                <p>Upgrade to unlock more!</p>
+                <a href="payment.html" class="btn-upgrade">Upgrade</a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <div class="welcome-section">
+                <h1>Welcome back, <span id="welcomeName">Student</span>!</h1>
+                <p>Here's your daily reading summary</p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon blue"><i class="fas fa-book"></i></div>
+                    <div class="stat-info">
+                        <h3>Articles Read</h3>
+                        <p class="stat-number" id="articlesRead">0</p>
+                        <p class="stat-label">Today: <span id="todayArticles">0</span></p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon green"><i class="fas fa-check-circle"></i></div>
+                    <div class="stat-info">
+                        <h3>Questions</h3>
+                        <p class="stat-number" id="questionsAnswered">0</p>
+                        <p class="stat-label">Accuracy: <span id="accuracy">0%</span></p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon purple"><i class="fas fa-clock"></i></div>
+                    <div class="stat-info">
+                        <h3>Streak</h3>
+                        <p class="stat-number" id="streak">0</p>
+                        <p class="stat-label">days</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon orange"><i class="fas fa-trophy"></i></div>
+                    <div class="stat-info">
+                        <h3>Tests Done</h3>
+                        <p class="stat-number" id="testsCompleted">0</p>
+                        <p class="stat-label">/ 10</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-grid">
+                <div class="card daily-practice">
+                    <h2><i class="fas fa-calendar-day"></i> Daily Practice</h2>
+                    <div class="daily-goal">
+                        <div class="progress-ring">
+                            <svg><circle class="progress-bg" cx="60" cy="60" r="54"/><circle class="progress-fill" cx="60" cy="60" r="54" id="dailyProgress"/></svg>
+                            <span class="progress-text"><span id="dailyPercent">0</span>%</span>
+                        </div>
+                        <div class="goal-details">
+                            <p>Daily goal: <strong><span id="dailyGoalDisplay">1</span> article(s)</strong></p>
+                            <p id="dailyStatus">0 of 1 completed</p>
+                        </div>
+                    </div>
+                    <a href="articles.html" class="btn-primary">Start Reading</a>
+                </div>
+
+                <div class="card review-queue">
+                    <h2><i class="fas fa-history"></i> Review Queue</h2>
+                    <p>Items for review:</p>
+                    <ul class="review-list" id="reviewList"><li class="empty">No items to review</li></ul>
+                    <button class="btn-secondary" onclick="startReview()" id="reviewBtn" disabled>Start Review</button>
+                </div>
+
+                <div class="card recommended">
+                    <h2><i class="fas fa-star"></i> Recommended</h2>
+                    <div class="recommended-list" id="recommendedList">
+                        <div class="recommended-item">
+                            <span class="difficulty easy">Easy</span>
+                            <h4>Critical Reading Basics</h4>
+                            <p>Build foundational skills</p>
+                        </div>
+                    </div>
+                    <a href="articles.html" class="btn-link">View All <i class="fas fa-arrow-right"></i></a>
+                </div>
+
+                <div class="card tests-available">
+                    <h2><i class="fas fa-clipboard-check"></i> Available Tests</h2>
+                    <div class="tests-list">
+                        <div class="test-item locked" id="test1"><i class="fas fa-lock"></i><span>Test 1 - Upgrade</span></div>
+                        <div class="test-item locked" id="test2"><i class="fas fa-lock"></i><span>Test 2 - Upgrade</span></div>
+                    </div>
+                    <a href="tests.html" class="btn-link">View All <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div class="modal" id="aiModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-robot"></i> AI Explanation</h2>
+                <button class="close-modal" onclick="closeAIModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="ai-loading" id="aiLoading"><i class="fas fa-spinner fa-spin"></i><p>Generating explanation...</p></div>
+                <div class="ai-response" id="aiResponse"><p id="explanationText"></p></div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="askFollowUp()">Ask More</button>
+                <button class="btn-primary" onclick="closeAIModal()">Got It</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

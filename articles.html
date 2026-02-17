@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Articles - ReadingMaster</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar logged-in">
+        <div class="logo">
+            <i class="fas fa-book-reader"></i> ReadingMaster
+        </div>
+        <div class="nav-links">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="articles.html" class="active">Articles</a>
+            <a href="tests.html">Mock Tests</a>
+            <div class="user-menu">
+                <button class="user-btn">
+                    <i class="fas fa-user-circle"></i> <span id="userName">User</span>
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="dropdown-menu">
+                    <a href="#" onclick="viewProfile()"><i class="fas fa-user"></i> Profile</a>
+                    <a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="page-container">
+        <div class="page-header">
+            <h1><i class="fas fa-book"></i> Reading Articles</h1>
+            <p>Choose articles based on your current difficulty level</p>
+        </div>
+
+        <div class="filters">
+            <div class="filter-group">
+                <label>Difficulty:</label>
+                <select id="difficultyFilter" onchange="filterArticles()">
+                    <option value="all">All Levels</option>
+                    <option value="easy">Easy</option>
+                    <option value="medium" selected>Medium</option>
+                    <option value="hard">Hard</option>
+                    <option value="expert">Expert</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label>Category:</label>
+                <select id="categoryFilter" onchange="filterArticles()">
+                    <option value="all">All Categories</option>
+                    <option value="science">Science</option>
+                    <option value="history">History</option>
+                    <option value="literature">Literature</option>
+                    <option value="technology">Technology</option>
+                    <option value="social">Social Studies</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label>Daily Limit:</label>
+                <span id="dailyLimit" class="limit-badge">1 article remaining</span>
+            </div>
+        </div>
+
+        <div class="articles-grid" id="articlesGrid">
+            <!-- Articles will be loaded here -->
+        </div>
+
+        <div class="load-more">
+            <button class="btn-secondary" onclick="loadMoreArticles()" id="loadMoreBtn">Load More Articles</button>
+        </div>
+    </div>
+
+    <!-- Article Reader Modal -->
+    <div class="modal" id="articleModal">
+        <div class="modal-content article-modal">
+            <div class="modal-header">
+                <h2 id="articleTitle">Article Title</h2>
+                <button class="close-modal" onclick="closeArticleModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="article-meta">
+                    <span class="difficulty" id="articleDifficulty">Medium</span>
+                    <span class="category" id="articleCategory">Science</span>
+                    <span class="reading-time" id="articleTime">5 min</span>
+                </div>
+                <div class="article-content" id="articleContent">
+                    <!-- Article text will be loaded here -->
+                </div>
+                <div class="article-questions" id="articleQuestions">
+                    <h3>Comprehension Questions</h3>
+                    <div id="questionsContainer">
+                        <!-- Questions will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI Explanation Modal -->
+    <div class="modal" id="aiModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-robot"></i> AI Explanation</h2>
+                <button class="close-modal" onclick="closeAIModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="ai-question" id="aiQuestion"></div>
+                <div class="ai-loading" id="aiLoading">
+                    <i class="fas fa-spinner fa-spin"></i>
+                    <p>Generating personalized explanation...</p>
+                </div>
+                <div class="ai-response" id="aiResponse">
+                    <p id="explanationText"></p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="askFollowUp()">Ask Follow-up</button>
+                <button class="btn-primary" onclick="closeAIModal()">Got It</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mock Tests - ReadingMaster</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar logged-in">
+        <div class="logo">
+            <i class="fas fa-book-reader"></i> ReadingMaster
+        </div>
+        <div class="nav-links">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="articles.html">Articles</a>
+            <a href="tests.html" class="active">Mock Tests</a>
+            <div class="user-menu">
+                <button class="user-btn">
+                    <i class="fas fa-user-circle"></i> <span id="userName">User</span>
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="dropdown-menu">
+                    <a href="#" onclick="viewProfile()"><i class="fas fa-user"></i> Profile</a>
+                    <a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="page-container">
+        <div class="page-header">
+            <h1><i class="fas fa-clipboard-check"></i> Mock Tests</h1>
+            <p>Test your reading skills with 10 comprehensive mock tests</p>
+        </div>
+
+        <div class="tests-info">
+            <div class="info-card">
+                <i class="fas fa-info-circle"></i>
+                <p><strong>Note:</strong> Gold members can access 5 tests. Diamond members have access to all 10 tests.</p>
+            </div>
+        </div>
+
+        <div class="tests-grid">
+            <div class="test-card" id="testCard1" onclick="startTest(1)">
+                <div class="test-number">1</div>
+                <div class="test-info">
+                    <h3>Basic Comprehension</h3>
+                    <p>20 questions - 30 minutes</p>
+                    <span class="test-status available">Available</span>
+                </div>
+            </div>
+            <div class="test-card locked" id="testCard2">
+                <div class="test-number">2</div>
+                <div class="test-info">
+                    <h3>Advanced Analysis</h3>
+                    <p>20 questions - 35 minutes</p>
+                    <span class="test-status locked"><i class="fas fa-lock"></i> Locked</span>
+                </div>
+            </div>
+            <div class="test-card locked" id="testCard3">
+                <div class="test-number">3</div>
+                <div class="test-info">
+                    <h3>Critical Reasoning</h3>
+                    <p>25 questions - 40 minutes</p>
+                    <span class="test-status locked"><i class="fas fa-lock"></i> Locked</span>
+                </div>
+            </div>
+            <div class="test-card locked" id="testCard4">
+                <div class="test-number">4</div>
+                <div class="test-info">
+                    <h3>Speed Reading</h3>
+                    <p>30 questions - 25 minutes</p>
+                    <span class="test-status locked"><i class="fas fa-lock"></i> Locked</span>
+                </div>
+            </div>
+            <div class="test-card locked" id="testCard5">
+                <div class="test-number">5</div>
+                <div class="test-info">
+                    <h3>Literature Analysis</h3>
+                    <p>25 questions - 45 minutes</p>
+                    <span class="test-status locked"><i class="fas fa-lock"></i> Locked</span>
+                </div>
+            </div>
+            <div class="test-card locked" id="testCard6">
+                <div class="test-number">6</div>
+                <div class="test-info">
+                    <h3>Scientific Texts</h3>
+                    <p>20 questions - 35 minutes</p>
+                    <span class="test-status locked"><i class="fas fa-lock"></i> Diamond Only</span>
+                </div>
+            </div>
+            <div class="test-card locked" id="testCard7">
+                <div class="test-number">7</div>
+                <div class="test-info">
+                    <h3>Historical Documents</h3>
+                    <p>25 questions - 40 minutes</p>
+                    <span class="test-status locked"><i class="fas fa-lock"></i> Diamond Only</span>
+                </div>
+            </div>
+            <div class="test-card locked" id="testCard8">
+                <div class="test-number">8</div>
+                <div class="test-info">
+                    <h3>Argument Analysis</h3>
+                    <p>30 questions - 45 minutes</p>
+                    <span class="test-status locked"><i class="fas fa-lock"></i> Diamond Only</span>
+                </div>
+            </div>
+            <div class="test-card locked" id="testCard9">
+                <div class="test-number">9</div>
+                <div class="test-info">
+                    <h3>Complex Synthesis</h3>
+                    <p>35 questions - 50 minutes</p>
+                    <span class="test-status locked"><i class="fas fa-lock"></i> Diamond Only</span>
+                </div>
+            </div>
+            <div class="test-card locked" id="testCard10">
+                <div class="test-number">10</div>
+                <div class="test-info">
+                    <h3>Final Challenge</h3>
+                    <p>40 questions - 60 minutes</p>
+                    <span class="test-status locked"><i class="fas fa-lock"></i> Diamond Only</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="previous-results">
+            <h2><i class="fas fa-history"></i> Previous Test Results</h2>
+            <div id="resultsList" class="results-list">
+                <p class="empty-message">No tests completed yet</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Test Taking Modal -->
+    <div class="modal" id="testModal">
+        <div class="modal-content test-modal">
+            <div class="modal-header">
+                <h2 id="testTitle">Test 1: Basic Comprehension</h2>
+                <div class="test-timer">
+                    <i class="fas fa-clock"></i>
+                    <span id="timer">30:00</span>
+                </div>
+                <button class="close-modal" onclick="closeTestModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="test-progress">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="testProgress"></div>
+                    </div>
+                    <span id="questionProgress">Question 1 of 20</span>
+                </div>
+                <div class="test-content">
+                    <div class="reading-passage" id="readingPassage">
+                        <!-- Reading passage will be loaded here -->
+                    </div>
+                    <div class="test-questions" id="testQuestions">
+                        <!-- Questions will be loaded here -->
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="previousQuestion()" id="prevBtn">Previous</button>
+                <button class="btn-primary" onclick="nextQuestion()" id="nextBtn">Next</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Results Modal -->
+    <div class="modal" id="resultsModal">
+        <div class="modal-content results-modal">
+            <div class="modal-header">
+                <h2><i class="fas fa-trophy"></i> Test Complete!</h2>
+            </div>
+            <div class="modal-body">
+                <div class="results-score">
+                    <div class="score-circle">
+                        <span id="scorePercent">0%</span>
+                    </div>
+                    <div class="score-details">
+                        <p>Correct: <span id="correctCount">0</span>/<span id="totalQuestions">20</span></p>
+                        <p>Time: <span id="timeTaken">0</span></p>
+                    </div>
+                </div>
+                <div class="results-breakdown" id="resultsBreakdown">
+                    <!-- Results breakdown will be shown here -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="reviewAnswers()">Review Answers</button>
+                <button class="btn-primary" onclick="closeResultsModal()">Done</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI Explanation Modal -->
+    <div class="modal" id="aiModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-robot"></i> AI Explanation</h2>
+                <button class="close-modal" onclick="closeAIModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="ai-loading" id="aiLoading">
+                    <i class="fas fa-spinner fa-spin"></i>
+                    <p>Generating explanation...</p>
+                </div>
+                <div class="ai-response" id="aiResponse">
+                    <p id="explanationText"></p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-primary" onclick="closeAIModal()">Got It</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

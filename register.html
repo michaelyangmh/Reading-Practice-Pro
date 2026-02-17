@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - ReadingMaster</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="auth-page">
+    <div class="auth-container">
+        <div class="auth-box register-box">
+            <div class="auth-header">
+                <div class="logo">
+                    <i class="fas fa-book-reader"></i> ReadingMaster
+                </div>
+                <h1>Create Your Account</h1>
+                <p>Start your journey to college reading success</p>
+            </div>
+            
+            <!-- Step 1: Goal Setting -->
+            <div id="step1" class="auth-step active">
+                <h2>Step 1: Set Your Reading Goal</h2>
+                <p class="step-description">What do you want to achieve?</p>
+                <div class="goal-options">
+                    <label class="goal-card">
+                        <input type="radio" name="goal" value="college" checked>
+                        <div class="goal-content">
+                            <i class="fas fa-university"></i>
+                            <div>
+                                <h3>Prepare for College</h3>
+                                <p>Master skills needed for college-level reading</p>
+                            </div>
+                        </div>
+                    </label>
+                    <label class="goal-card">
+                        <input type="radio" name="goal" value="improve">
+                        <div class="goal-content">
+                            <i class="fas fa-chart-line"></i>
+                            <div>
+                                <h3>Improve Overall</h3>
+                                <p>Enhance my reading abilities</p>
+                            </div>
+                        </div>
+                    </label>
+                    <label class="goal-card">
+                        <input type="radio" name="goal" value="test">
+                        <div class="goal-content">
+                            <i class="fas fa-clipboard-check"></i>
+                            <div>
+                                <h3>Test Preparation</h3>
+                                <p>Prepare for standardized tests</p>
+                            </div>
+                        </div>
+                    </label>
+                </div>
+                <div class="goal-target">
+                    <label for="dailyGoal">Daily reading target:</label>
+                    <select id="dailyGoal" name="dailyGoal">
+                        <option value="1">1 article per day</option>
+                        <option value="2" selected>2 articles per day</option>
+                        <option value="3">3 articles per day</option>
+                        <option value="5">5 articles per day</option>
+                    </select>
+                </div>
+                <button class="btn-auth" onclick="nextStep(2)">Continue</button>
+            </div>
+
+            <!-- Step 2: Account Creation -->
+            <div id="step2" class="auth-step">
+                <h2>Step 2: Create Your Account</h2>
+                <p class="step-description">Enter your details</p>
+                <form id="registerForm" class="auth-form">
+                    <div class="form-group">
+                        <label for="username">Username</label>
+                        <div class="input-group">
+                            <i class="fas fa-user"></i>
+                            <input type="text" id="username" name="username" required placeholder="Choose a username">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <div class="input-group">
+                            <i class="fas fa-envelope"></i>
+                            <input type="email" id="email" name="email" required placeholder="Enter your email">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <div class="input-group">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" id="password" name="password" required placeholder="Create a password" minlength="6">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirm Password</label>
+                        <div class="input-group">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" id="confirmPassword" name="confirmPassword" required placeholder="Confirm your password">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-auth">Create Account</button>
+                </form>
+                <button class="btn-back" onclick="nextStep(1)">Back</button>
+            </div>
+
+            <!-- Step 3: Choose Plan -->
+            <div id="step3" class="auth-step">
+                <h2>Step 3: Choose Your Plan</h2>
+                <p class="step-description">Select a plan that works for you</p>
+                <div class="plan-selection">
+                    <label class="plan-option">
+                        <input type="radio" name="plan" value="regular" checked>
+                        <div class="plan-content">
+                            <h3>Regular</h3>
+                            <p class="price">Free</p>
+                            <ul>
+                                <li>1 article/day</li>
+                                <li>No mock tests</li>
+                                <li>No AI explanations</li>
+                            </ul>
+                        </div>
+                    </label>
+                    <label class="plan-option">
+                        <input type="radio" name="plan" value="gold">
+                        <div class="plan-content">
+                            <h3>Gold</h3>
+                            <p class="price">$4.99/mo</p>
+                            <ul>
+                                <li>Unlimited articles</li>
+                                <li>5 mock tests</li>
+                                <li>No AI explanations</li>
+                            </ul>
+                        </div>
+                    </label>
+                    <label class="plan-option">
+                        <input type="radio" name="plan" value="diamond">
+                        <div class="plan-content">
+                            <h3>Diamond</h3>
+                            <p class="price">$10.00</p>
+                            <ul>
+                                <li>Unlimited articles</li>
+                                <li>10 mock tests</li>
+                                <li>Unlimited AI explanations</li>
+                            </ul>
+                        </div>
+                    </label>
+                </div>
+                <div class="plan-buttons">
+                    <button class="btn-auth btn-outline" onclick="skipPlan()">Maybe Later</button>
+                    <button class="btn-auth" onclick="proceedToPayment()">Upgrade Now</button>
+                </div>
+                <button class="btn-back" onclick="nextStep(2)">Back</button>
+            </div>
+
+            <div class="auth-footer">
+                <p>Already have an account? <a href="login.html">Login</a></p>
+            </div>
+            <div class="back-home">
+                <a href="index.html"><i class="fas fa-arrow-left"></i> Back to Home</a>
+            </div>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
